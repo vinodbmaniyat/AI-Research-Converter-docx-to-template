@@ -1,0 +1,4 @@
+python-docx
+pydantic>=2
+jinja2
+requests

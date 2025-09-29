@@ -1,0 +1,12 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+# env & tokens
+.env
+.env.*
+# build/output
+out/
+# OS/editor
+.DS_Store
+.vscode/

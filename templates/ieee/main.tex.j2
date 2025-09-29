@@ -1,0 +1,38 @@
+\input{preamble}
+
+\title{{ {{ paper.title|latex_escape }} }}
+\author{
+  {% for a in paper.authors -%}
+    {{ a.name|latex_escape }}{% if not loop.last %} \and {% endif %}
+  {%- endfor %}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+{{ paper.abstract|latex_escape }}
+\end{abstract}
+
+{% if paper.keywords %}
+% \begin{IEEEkeywords}
+% {{ paper.keywords|join(", ")|latex_escape }}
+% \end{IEEEkeywords}
+{% endif %}
+
+{% for s in paper.sections if s.level == 1 %}
+\section*{ {{ s.heading|latex_escape }} }
+{{ s.content|latex_escape }}
+  {% for ss in paper.sections if ss.level == 2 and ss.heading.startswith(s.heading + " / ") %}
+  \subsection*{ {{ ss.heading.split(" / ", 1)[1]|latex_escape }} }
+  {{ ss.content|latex_escape }}
+  {% endfor %}
+{% endfor %}
+
+\begin{thebibliography}{00}
+{% for r in paper.references %}
+\bibitem{ {{ (r.id or "ref" ~ loop.index)|latex_escape }} } {{ r.text|latex_escape }}
+{% endfor %}
+\end{thebibliography}
+
+\end{document}
